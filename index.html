@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10162f">
+  <meta name="description" content="네온 감성의 웹 벽돌깨기 게임">
+  <title>NEON BREAKER</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ARCADE // 01</p>
+        <h1>NEON<br><span>BREAKER</span></h1>
+      </div>
+      <button id="soundButton" class="icon-button" type="button" aria-label="소리 켜기">SOUND OFF</button>
+    </header>
+
+    <section class="scoreboard" aria-label="게임 상태">
+      <div><span>SCORE</span><strong id="score">000000</strong></div>
+      <div><span>LEVEL</span><strong id="level">01</strong></div>
+      <div><span>LIVES</span><strong id="lives">● ● ●</strong></div>
+    </section>
+
+    <section class="canvas-wrap">
+      <canvas id="gameCanvas" width="900" height="600" aria-label="벽돌깨기 게임 화면"></canvas>
+      <div id="overlay" class="overlay">
+        <p id="overlayKicker">READY?</p>
+        <h2 id="overlayTitle">BREAK<br>THE GRID</h2>
+        <p id="overlayText">마우스, 터치 또는 방향키로 패들을 움직이세요.</p>
+        <button id="startButton" class="primary-button" type="button">START GAME</button>
+      </div>
+    </section>
+
+    <footer>
+      <p><kbd>←</kbd> <kbd>→</kbd> MOVE <span>/</span> <kbd>SPACE</kbd> PAUSE</p>
+      <button id="pauseButton" type="button" disabled>PAUSE</button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
