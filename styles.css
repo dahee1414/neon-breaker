@@ -1,0 +1,161 @@
+:root {
+  --ink: #f3f4ff;
+  --muted: #969bbd;
+  --bg: #080b18;
+  --panel: #10162f;
+  --cyan: #2de2e6;
+  --pink: #f706cf;
+  --yellow: #f9f871;
+  --line: rgba(255, 255, 255, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(8, 11, 24, 0.92), rgba(8, 11, 24, 0.96)),
+    repeating-linear-gradient(0deg, transparent 0 35px, rgba(45, 226, 230, 0.08) 36px),
+    repeating-linear-gradient(90deg, transparent 0 35px, rgba(247, 6, 207, 0.06) 36px);
+  font-family: "Arial Narrow", "Roboto Condensed", Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  overflow-x: hidden;
+}
+
+button { font: inherit; }
+
+.game-shell {
+  width: min(100%, 980px);
+  position: relative;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.eyebrow, .scoreboard span, footer, .icon-button, .primary-button, .overlay > p {
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow { color: var(--cyan); font-size: 11px; margin: 0 0 5px; }
+
+h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 950;
+  font-style: italic;
+  line-height: 0.72;
+  letter-spacing: -0.065em;
+  margin: 0;
+  text-shadow: 4px 4px 0 rgba(247, 6, 207, 0.55);
+}
+
+h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+
+.icon-button, #pauseButton {
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 10px 13px;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.icon-button:hover, #pauseButton:hover:not(:disabled) { color: var(--cyan); border-color: var(--cyan); }
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  background: rgba(16, 22, 47, 0.78);
+}
+
+.scoreboard > div { padding: 13px 18px; border-right: 1px solid var(--line); }
+.scoreboard > div:last-child { border-right: 0; }
+.scoreboard span { display: block; color: var(--muted); font-size: 9px; margin-bottom: 4px; }
+.scoreboard strong { font-family: Consolas, monospace; font-size: 19px; letter-spacing: 0.08em; }
+#lives { color: var(--pink); }
+
+.canvas-wrap {
+  position: relative;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45), 0 0 60px rgba(45, 226, 230, 0.06);
+  background: #080b18;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background: radial-gradient(circle, rgba(16, 22, 47, 0.72), rgba(8, 11, 24, 0.94));
+  backdrop-filter: blur(3px);
+  transition: opacity 180ms ease;
+}
+
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.overlay > p { color: var(--cyan); font-size: 10px; }
+.overlay #overlayText { color: var(--muted); letter-spacing: 0.03em; text-transform: none; font-weight: 500; }
+
+h2 {
+  font-size: clamp(48px, 9vw, 90px);
+  font-style: italic;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  margin: 12px 0 16px;
+  text-shadow: 5px 5px 0 var(--pink), -3px -3px 0 var(--cyan);
+}
+
+.primary-button {
+  margin-top: 12px;
+  min-width: 180px;
+  color: #080b18;
+  background: var(--yellow);
+  border: 0;
+  padding: 15px 24px;
+  font-size: 11px;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 var(--pink);
+  transition: transform 120ms, box-shadow 120ms;
+}
+
+.primary-button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--pink); }
+
+footer { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 9px; padding-top: 13px; }
+footer p { margin: 0; }
+footer span { color: var(--pink); padding: 0 7px; }
+kbd { color: var(--ink); font-family: inherit; }
+#pauseButton:disabled { opacity: 0.35; cursor: default; }
+
+@media (max-width: 560px) {
+  body { padding: 16px 10px; }
+  .topbar { margin-bottom: 12px; }
+  .scoreboard > div { padding: 10px 9px; }
+  .scoreboard strong { font-size: 14px; }
+  .overlay #overlayText { max-width: 260px; font-size: 9px; }
+  footer p { display: none; }
+  footer { justify-content: flex-end; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
